@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nuestra Boda · Valeria & Andrés</title>
+<meta name="description" content="Nos casamos · Sábado 18 de septiembre de 2027 · Querétaro, Qro.">
+<meta name="theme-color" content="#3f4a35">
+
+<!-- Vista previa en WhatsApp / redes (cambia la URL completa de la imagen al publicar) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valeria & Andrés · ¡Nos casamos!">
+<meta property="og:description" content="Sábado 18 de septiembre de 2027 · Toca para abrir tu invitación 💌">
+<meta property="og:image" content="img/og.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --olivo: #3f4a35;
+    --olivo-2: #535f47;
+    --salvia: #9aa889;
+    --salvia-clara: #dfe5d4;
+    --marfil: #fbf8f2;
+    --arena: #f1ebdf;
+    --oro: #b08d57;
+    --oro-claro: #d8bf8f;
+    --terracota: #b8735a;
+    --tinta: #2c3126;
+    --tinta-suave: #6b6f62;
+    --linea: rgba(63, 74, 53, .18);
+    --sombra: 0 24px 50px -28px rgba(44, 49, 38, .55);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+  body {
+    background: var(--marfil);
+    color: var(--tinta);
+    font-family: 'Jost', system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  body.locked { overflow: hidden; height: 100vh; }
+  img, svg { display: block; }
+  a { color: inherit; }
+  button { font: inherit; }
+
+  /* ===== Tipografía ===== */
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; }
+  .script { font-family: 'Pinyon Script', cursive; font-weight: 400; line-height: 1.1; }
+  .kicker {
+    display: inline-block;
+    font-size: 12px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--oro);
+  }
+  .dark .kicker { color: var(--oro-claro); }
+  h2.title {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400;
+    font-size: clamp(38px, 9vw, 58px); line-height: 1.05; margin: 10px 0 14px;
+    color: var(--olivo);
+  }
+  .dark h2.title { color: var(--marfil); }
+  h2.title em { font-style: italic; color: var(--oro); }
+  .lead { font-size: 18px; color: var(--tinta-suave); max-width: 36ch; margin: 0 auto; }
+  .dark .lead { color: rgba(251, 248, 242, .78); }
+
+  /* Ornamento */
+  .orn { width: 150px; height: 22px; margin: 6px auto 0; color: var(--oro); }
+  .dark .orn { color: var(--oro-claro); }
+
+  /* ===== Secciones ===== */
+  section { position: relative; padding: 96px 20px; text-align: center; overflow: hidden; }
+  .wrap { max-width: 980px; margin: 0 auto; position: relative; z-index: 2; }
+  .narrow { max-width: 600px; }
+  .sand { background: var(--arena); }
+  .dark {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(176, 141, 87, .22) 0%, transparent 42%),
+      radial-gradient(circle at 92% 95%, rgba(154, 168, 137, .25) 0%, transparent 45%),
+      linear-gradient(180deg, var(--olivo) 0%, #343d2c 100%);
+    color: var(--marfil);
+  }
+
+  /* Ramitas decorativas en las esquinas */
+  .sprig { position: absolute; width: 170px; height: 170px; color: var(--salvia); opacity: .55; z-index: 1; pointer-events: none; }
+  .sprig.tl { top: -12px; left: -18px; }
+  .sprig.br { bottom: -12px; right: -18px; transform: rotate(180deg); }
+  .dark .sprig { color: var(--oro-claro); opacity: .22; }
+
+  /* ===== Revelado al hacer scroll ===== */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: .12s; } .d2 { transition-delay: .24s; } .d3 { transition-delay: .36s; } .d4 { transition-delay: .48s; }
+
+  /* =========================================================
+     INTRO · SOBRE CON SELLO DE CERA
+     ========================================================= */
+  .intro {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; color: var(--marfil);
+    background:
+      linear-gradient(180deg, rgba(52, 61, 44, .72) 0%, rgba(44, 49, 38, .9) 100%),
+      url('img/intro.jpg') center / cover no-repeat,
+      var(--olivo);
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+  }
+  .intro.gone { opacity: 0; visibility: hidden; }
+  .intro .hello { font-size: 12px; letter-spacing: .36em; text-transform: uppercase; color: var(--oro-claro); font-weight: 500; }
+  .intro .names { font-family: 'Pinyon Script', cursive; font-size: clamp(44px, 12vw, 70px); line-height: 1.15; margin: 6px 0 26px; }
+
+  .envelope {
+    position: relative; width: min(330px, 84vw); aspect-ratio: 1.45;
+    perspective: 1200px; cursor: pointer; border: 0; background: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .env-back, .env-front, .env-flap, .env-card { position: absolute; left: 0; right: 0; }
+  .env-back { inset: 0; background: #e9e1d1; border-radius: 6px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55); }
+  .env-card {
+    left: 7%; right: 7%; top: 8%; bottom: 8%;
+    background: var(--marfil); border-radius: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--olivo); border: 1px solid var(--oro-claro);
+    transition: transform 1.1s cubic-bezier(.3, .8, .3, 1) .55s;
+  }
+  .env-card .script { font-size: 30px; color: var(--olivo); }
+  .env-card small { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--oro); }
+  .env-front {
+    inset: 0; border-radius: 6px; z-index: 3;
+    background: linear-gradient(180deg, #ece4d4 0%, #f3ede1 100%);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-flap {
+    top: 0; height: 60%; z-index: 4;
+    background: #e4dac6; clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform .8s cubic-bezier(.5, 0, .3, 1), z-index 0s .4s;
+  }
+  .seal {
+    position: absolute; z-index: 5; left: 50%; top: 60%;
+    width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #c98a6f 0%, var(--terracota) 45%, #8f523d 100%);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .35), inset 0 0 0 5px rgba(0, 0, 0, .08), inset 0 0 0 9px rgba(255, 255, 255, .08);
+    display: grid; place-items: center;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 25px;
+    color: #f6dccd; letter-spacing: .02em; text-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+    transition: transform .5s ease, opacity .5s ease;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .envelope.open .seal { animation: none; transform: scale(.4); opacity: 0; }
+  .envelope.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+  .envelope.open .env-card { transform: translateY(-62%); z-index: 2; }
+
+  .intro .tap { margin-top: 30px; font-size: 13px; letter-spacing: .14em; color: rgba(251, 248, 242, .8); }
+  .intro .tap b { font-weight: 500; color: var(--oro-claro); }
+
+  /* ===== Pétalos ===== */
+  #petals { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
+
+  /* =========================================================
+     BOTONES
+     ========================================================= */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 28px; border-radius: 999px; border: 0; cursor: pointer;
+    background: var(--olivo); color: var(--marfil);
+    font-size: 13px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    box-shadow: 0 12px 26px -14px rgba(44, 49, 38, .8);
+  }
+  .btn:hover { transform: translateY(-2px); background: var(--olivo-2); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn.gold { background: var(--oro); color: #fff; }
+  .btn.gold:hover { background: #9f7d49; }
+  .btn.ghost { background: transparent; color: var(--olivo); border: 1px solid var(--olivo); box-shadow: none; }
+  .btn.ghost:hover { background: var(--olivo); color: var(--marfil); }
+  .dark .btn.ghost { color: var(--marfil); border-color: rgba(251, 248, 242, .6); }
+  .dark .btn.ghost:hover { background: var(--marfil); color: var(--olivo); }
+  .btn.big { padding: 18px 34px; }
+
+  /* =========================================================
+     PORTADA
+     ========================================================= */
+  .hero {
+    min-height: 100vh; min-height: 100svh; padding: 0;
+    display: flex; align-items: flex-end; justify-content: center;
+    color: var(--marfil);
+  }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transform: scale(1.08); transition: transform 2.8s ease-out; }
+  body.opened .hero-img { transform: scale(1); }
+  .hero::after {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(20, 22, 17, .15) 0%, rgba(20, 22, 17, .05) 40%, rgba(28, 32, 24, .82) 100%);
+  }
+  .hero .wrap { padding: 0 20px 70px; }
+  .hero .kicker { color: var(--oro-claro); }
+  .hero h1 { margin: 10px 0 8px; font-weight: 400; }
+  .hero h1 .script { display: block; font-size: clamp(62px, 17vw, 120px); line-height: 1.05; text-shadow: 0 4px 30px rgba(0, 0, 0, .35); }
+  .hero h1 .amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: .5em; color: var(--oro-claro); display: block; line-height: .9; }
+  .hero-date {
+    display: inline-flex; align-items: center; gap: 16px; margin-top: 10px;
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: .18em;
+  }
+  .hero-date i { width: 34px; height: 1px; background: var(--oro-claro); }
+  .scroll-hint { width: 1px; height: 54px; margin: 30px auto 0; background: linear-gradient(var(--oro-claro), transparent); animation: drip 2.2s ease-in-out infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* =========================================================
+     MENSAJE / PADRES
+     ========================================================= */
+  .verse { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(22px, 5.4vw, 30px); line-height: 1.45; color: var(--olivo); max-width: 30ch; margin: 18px auto 10px; }
+  .verse-ref { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--oro); }
+  .parents { display: grid; grid-template-columns: 1fr; gap: 34px; margin-top: 56px; }
+  @media (min-width: 680px) { .parents { grid-template-columns: 1fr 1fr; } }
+  .parents h3 { font-size: 12px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--oro); margin-bottom: 10px; }
+  .parents p { font-family: 'Cormorant Garamond', serif; font-size: 25px; line-height: 1.35; color: var(--olivo); }
+  .parents .rip { font-size: 18px; color: var(--tinta-suave); font-style: italic; }
+
+  /* =========================================================
+     CUENTA REGRESIVA
+     ========================================================= */
+  .countdown { display: flex; justify-content: center; gap: clamp(8px, 3vw, 22px); margin: 34px 0 30px; }
+  .countdown .unit { width: clamp(68px, 19vw, 110px); }
+  .countdown b {
+    display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%;
+    border: 1px solid rgba(216, 191, 143, .55);
+    font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(30px, 8vw, 48px); color: var(--marfil);
+    background: rgba(255, 255, 255, .04);
+  }
+  .countdown small { display: block; margin-top: 10px; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--oro-claro); }
+
+  /* =========================================================
+     NUESTRA HISTORIA
+     ========================================================= */
+  .story { display: grid; gap: 44px; align-items: center; text-align: left; }
+  @media (min-width: 820px) { .story { grid-template-columns: 1fr 1.05fr; gap: 60px; } }
+  .arch {
+    position: relative; border-radius: 999px 999px 10px 10px; overflow: hidden;
+    aspect-ratio: 4 / 5; box-shadow: var(--sombra); max-width: 420px; margin: 0 auto; width: 100%;
+  }
+  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 40% center; }
+  .arch-frame { position: relative; padding: 12px; border: 1px solid var(--oro-claro); border-radius: 999px 999px 16px 16px; max-width: 444px; margin: 0 auto; width: 100%; }
+  .story .intro-text { text-align: center; }
+  @media (min-width: 820px) { .story .intro-text { text-align: left; } .story .lead { margin: 0; } }
+  .milestones { list-style: none; margin-top: 30px; border-left: 1px solid var(--oro-claro); padding-left: 26px; }
+  .milestones li { position: relative; padding-bottom: 24px; }
+  .milestones li:last-child { padding-bottom: 0; }
+  .milestones li::before {
+    content: ''; position: absolute; left: -32px; top: 8px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--marfil); border: 2px solid var(--oro);
+  }
+  .milestones .yr { font-size: 12px; letter-spacing: .26em; color: var(--oro); font-weight: 500; }
+  .milestones h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 23px; color: var(--olivo); line-height: 1.2; }
+  .milestones p { font-size: 16px; color: var(--tinta-suave); }
+
+  /* =========================================================
+     EVENTOS
+     ========================================================= */
+  .events { display: grid; gap: 26px; margin-top: 44px; }
+  @media (min-width: 760px) { .events { grid-template-columns: 1fr 1fr; } }
+  .event {
+    background: var(--marfil); color: var(--tinta); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); text-align: center;
+  }
+  .event-img { height: 200px; position: relative; }
+  .event-img img { width: 100%; height: 100%; object-fit: cover; }
+  .event-img .ico {
+    position: absolute; left: 50%; bottom: -28px; transform: translateX(-50%);
+    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--marfil); color: var(--oro); box-shadow: 0 6px 16px rgba(0, 0, 0, .15);
+  }
+  .event-img .ico svg { width: 26px; height: 26px; }
+  .event-body { padding: 44px 24px 30px; }
+  .event h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 32px; color: var(--olivo); line-height: 1.1; }
+  .event .time { margin: 8px 0 14px; font-size: 14px; letter-spacing: .26em; text-transform: uppercase; color: var(--oro); font-weight: 500; }
+  .event .place { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--tinta); line-height: 1.3; }
+  .event .addr { font-size: 15px; color: var(--tinta-suave); margin: 4px 0 22px; }
+
+  /* =========================================================
+     ITINERARIO
+     ========================================================= */
+  .timeline { position: relative; max-width: 560px; margin: 50px auto 0; }
+  .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--oro-claro); }
+  .tl-item { position: relative; display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; margin-bottom: 30px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot { width: 54px; height: 54px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--marfil); border: 1px solid var(--oro-claro); color: var(--olivo); position: relative; z-index: 1; }
+  .tl-dot svg { width: 24px; height: 24px; }
+  .tl-time { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--oro); text-align: right; padding-right: 8px; }
+  .tl-what { text-align: left; padding-left: 8px; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--olivo); font-weight: 500; line-height: 1.35; }
+  .tl-item:nth-child(even) .tl-time { order: 3; text-align: left; padding: 0 0 0 8px; }
+  .tl-item:nth-child(even) .tl-what { order: 1; text-align: right; padding: 0 8px 0 0; }
+  .tl-item:nth-child(even) .tl-dot { order: 2; }
+
+  /* =========================================================
+     BANNER
+     ========================================================= */
+  .banner { padding: 0; height: 74vh; min-height: 440px; display: grid; place-items: center; color: var(--marfil); }
+  .banner img { position: absolute; left: 0; width: 100%; height: 125%; top: -12%; object-fit: cover; will-change: transform; }
+  .banner::after { content: ''; position: absolute; inset: 0; background: rgba(28, 32, 24, .48); z-index: 1; }
+  .banner blockquote { position: relative; z-index: 2; padding: 0 24px; max-width: 760px; }
+  .banner .script { font-size: clamp(44px, 11vw, 76px); line-height: 1.15; text-shadow: 0 4px 24px rgba(0, 0, 0, .3); }
+  .banner cite { display: block; margin-top: 14px; font-style: normal; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--oro-claro); }
+
+  /* =========================================================
+     PADRINOS
+     ========================================================= */
+  .sponsors { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 44px; }
+  .sponsor { padding: 26px 18px; border: 1px solid var(--linea); border-radius: 14px; background: rgba(255, 255, 255, .5); }
+  .sponsor h4 { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--oro); font-weight: 500; margin-bottom: 6px; }
+  .sponsor p { font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.3; color: var(--olivo); }
+
+  /* =========================================================
+     GALERÍA
+     ========================================================= */
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 40px; }
+  @media (min-width: 760px) { .gallery { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+  .gallery button { border: 0; padding: 0; cursor: zoom-in; overflow: hidden; border-radius: 10px; aspect-ratio: 3 / 4; background: var(--arena); }
+  .gallery button:nth-child(1) { border-radius: 999px 999px 10px 10px; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+  .gallery button:hover img { transform: scale(1.06); }
+
+  .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(22, 25, 19, .95); display: none; align-items: center; justify-content: center; padding: 50px 14px; }
+  .lightbox.show { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+  .lb-btn { position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; display: grid; place-items: center; }
+  .lb-btn svg { width: 22px; height: 22px; }
+  .lb-close { top: 14px; right: 14px; }
+  .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+  .lb-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, .7); font-size: 13px; letter-spacing: .2em; }
+
+  /* =========================================================
+     VESTIMENTA
+     ========================================================= */
+  .dress { display: grid; gap: 20px; margin-top: 40px; }
+  @media (min-width: 760px) { .dress { grid-template-columns: 1fr 1fr; } }
+  .dress-card { padding: 34px 24px; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(216, 191, 143, .35); }
+  .dress-card svg { width: 46px; height: 46px; margin: 0 auto 12px; color: var(--oro-claro); }
+  .dress-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; }
+  .dress-card p { color: rgba(251, 248, 242, .75); font-size: 16px; }
+  .swatches { display: flex; justify-content: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+  .swatches span { width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(251, 248, 242, .5); }
+  .note { margin-top: 26px; font-size: 15px; color: rgba(251, 248, 242, .7); }
+  .note b { color: var(--oro-claro); font-weight: 500; }
+
+  /* =========================================================
+     REGALOS / HOSPEDAJE
+     ========================================================= */
+  .cards { display: grid; gap: 20px; margin-top: 40px; }
+  @media (min-width: 760px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .card { padding: 34px 22px; border-radius: 18px; background: var(--marfil); border: 1px solid var(--linea); display: flex; flex-direction: column; align-items: center; }
+  .card svg.ic { width: 40px; height: 40px; color: var(--oro); margin-bottom: 12px; }
+  .card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; color: var(--olivo); line-height: 1.15; }
+  .card p { font-size: 15px; color: var(--tinta-suave); margin: 6px 0 16px; }
+  .card .code { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--tinta); letter-spacing: .06em; margin-bottom: 14px; }
+  .card .btn { margin-top: auto; padding: 12px 20px; font-size: 12px; }
+
+  .adults { margin-top: 40px; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: var(--salvia-clara); color: var(--olivo); font-size: 15px; }
+  .adults svg { width: 22px; height: 22px; flex: none; }
+
+  /* =========================================================
+     CONFIRMACIÓN
+     ========================================================= */
+  .pass {
+    position: relative; max-width: 460px; margin: 36px auto 0; padding: 34px 26px;
+    background: var(--marfil); border-radius: 6px; box-shadow: var(--sombra);
+    outline: 1px solid var(--oro-claro); outline-offset: -10px;
+  }
+  .pass small { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--oro); }
+  .pass .guest { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 7vw, 36px); color: var(--olivo); line-height: 1.15; margin: 8px 0 14px; word-break: break-word; }
+  .pass .seats { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 20px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .pass .seats b { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 500; color: var(--oro); line-height: 1; }
+  .pass .seats span { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-suave); }
+
+  .rsvp { max-width: 460px; margin: 30px auto 0; text-align: left; padding: 34px 26px; background: #fff; border-radius: 18px; box-shadow: var(--sombra); }
+  .rsvp h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; color: var(--olivo); text-align: center; line-height: 1.1; }
+  .rsvp .deadline { text-align: center; font-size: 15px; color: var(--tinta-suave); margin: 6px 0 22px; }
+  .rsvp .deadline b { color: var(--terracota); font-weight: 500; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { text-align: center; padding: 13px 8px; border-radius: 12px; border: 1px solid var(--linea); cursor: pointer; font-size: 15px; font-weight: 400; transition: all .2s ease; }
+  .seg input:checked + label { background: var(--olivo); border-color: var(--olivo); color: var(--marfil); }
+  .seg input:focus-visible + label { outline: 2px solid var(--oro); outline-offset: 2px; }
+  .field { margin-bottom: 16px; }
+  .field.hidden { display: none; }
+  .field label { display: block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-suave); margin-bottom: 6px; font-weight: 500; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--linea);
+    background: var(--marfil); font: inherit; font-size: 16px; color: var(--tinta); font-weight: 400;
+  }
+  .field textarea { min-height: 90px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--oro); box-shadow: 0 0 0 3px rgba(176, 141, 87, .18); }
+  .rsvp .btn { width: 100%; margin-top: 6px; }
+
+  /* Pantalla de gracias */
+  .thanks { display: none; text-align: center; }
+  .rsvp.done form { display: none; }
+  .rsvp.done .thanks { display: block; }
+  .thanks svg { width: 54px; height: 54px; margin: 0 auto 10px; color: var(--oro); }
+  .thanks p { color: var(--tinta-suave); margin: 8px 0 20px; }
+
+  /* =========================================================
+     HASHTAG / FOOTER
+     ========================================================= */
+  .hashtag { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(36px, 10vw, 60px); color: var(--olivo); margin: 10px 0; word-break: break-word; }
+  .footer { padding: 80px 20px 50px; }
+  .footer .script { font-size: clamp(54px, 14vw, 88px); color: var(--marfil); }
+  .footer .credit { margin-top: 30px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: rgba(251, 248, 242, .45); }
+
+  /* ===== Música / toast ===== */
+  .music {
+    position: fixed; right: 16px; bottom: 16px; z-index: 90;
+    width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--oro-claro); cursor: pointer;
+    background: rgba(63, 74, 53, .92); color: var(--marfil); display: grid; place-items: center;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .5);
+    opacity: 0; transform: scale(.6); pointer-events: none; transition: all .4s ease;
+  }
+  .music.show { opacity: 1; transform: none; pointer-events: auto; }
+  .music svg { width: 22px; height: 22px; }
+  .music .on, .music.playing .off { display: none; }
+  .music.playing .on { display: block; animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 84px; z-index: 300; transform: translate(-50%, 20px);
+    background: var(--olivo); color: var(--marfil); padding: 12px 22px; border-radius: 999px; font-size: 15px;
+    opacity: 0; pointer-events: none; transition: all .35s ease; max-width: calc(100% - 32px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ===== Íconos ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-orn" viewBox="0 0 150 22"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M2 11h50M98 11h50"/><path d="M75 3c-6 0-9 4-9 8s3 8 9 8 9-4 9-8-3-8-9-8z"/><path d="M60 11c-3-4-6-5-9-4M90 11c3-4 6-5 9-4M60 11c-3 4-6 5-9 4M90 11c3 4 6 5 9 4"/></g><circle cx="75" cy="11" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-sprig" viewBox="0 0 170 170"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 10c40 18 80 50 120 120"/></g><g fill="currentColor"><ellipse cx="34" cy="20" rx="13" ry="5" transform="rotate(-15 34 20)"/><ellipse cx="26" cy="36" rx="13" ry="5" transform="rotate(60 26 36)"/><ellipse cx="62" cy="38" rx="14" ry="5" transform="rotate(-5 62 38)"/><ellipse cx="50" cy="58" rx="14" ry="5" transform="rotate(70 50 58)"/><ellipse cx="88" cy="64" rx="14" ry="5" transform="rotate(10 88 64)"/><ellipse cx="74" cy="84" rx="14" ry="5" transform="rotate(78 74 84)"/><ellipse cx="108" cy="92" rx="13" ry="5" transform="rotate(25 108 92)"/><ellipse cx="96" cy="110" rx="13" ry="5" transform="rotate(85 96 110)"/></g></symbol>
+    <symbol id="i-church" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M10 4h4M6 22V11l6-5 6 5v11M3 22h18M10 22v-4a2 2 0 0 1 4 0v4"/></g></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h4l-.5 6a2.5 2.5 0 0 1-3 0L7 2zM9 9v9M6.5 18h5M13 2h4l.5 6a2.5 2.5 0 0 1-3 0L13 2zM15 9v9M12.5 18h5"/></g></symbol>
+    <symbol id="i-rings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="M7 5l2-2 2 2M9 3v5" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></g></symbol>
+    <symbol id="i-dinner" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="6"/><circle cx="12" cy="13" r="3"/><path d="M2 4v5a2 2 0 0 0 2 2v9M4 4v4M22 4c-2 1-2 4-2 7h2v9"/></g></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-suit" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M16 6l8 10 8-10M16 6l-8 4v32h32V10l-8-4M24 16v26M20 12l4 4 4-4"/><path d="M20 20h-4l2 4z"/></g></symbol>
+    <symbol id="i-dress" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M18 4v8l-3 6h18l-3-6V4M15 18l-7 26h32l-7-26M18 12h12"/></g></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8zM12 8s1.5-5 4-4.5S17 8 12 8z"/></g></symbol>
+    <symbol id="i-envelope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></g></symbol>
+    <symbol id="i-noKids" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.5 7.5 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.6 6 6 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.9L.2 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.2 0 5.3 3.1 4.1 6.3C19.5 15.4 12 20 12 20z"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- ===== INTRO: SOBRE ===== -->
+<div class="intro" id="intro" role="dialog" aria-label="Abrir invitación">
+  <p class="hello">Tienes una invitación de</p>
+  <p class="names">Valeria &amp; Andrés</p>
+  <button class="envelope" id="envelope" type="button" aria-label="Abrir el sobre">
+    <span class="env-back"></span>
+    <span class="env-card"><small>Nos casamos</small><span class="script">V &amp; A</span><small>18 · 09 · 2027</small></span>
+    <span class="env-front"></span>
+    <span class="env-flap"></span>
+    <span class="seal" aria-hidden="true">V·A</span>
+  </button>
+  <p class="tap">Toca el <b>sello</b> para abrir · 🔊 con música</p>
+</div>
+
+<main>
+  <!-- ===== PORTADA ===== -->
+  <section class="hero" id="inicio">
+    <img class="hero-img" src="img/portada.jpg" alt="Valeria y Andrés frente a frente bajo luces de jardín" fetchpriority="high">
+    <div class="wrap">
+      <span class="kicker">¡Nos casamos!</span>
+      <h1>
+        <span class="script">Valeria <span class="amp">&amp;</span> Andrés</span>
+      </h1>
+      <div class="hero-date"><span>18 · 09 · 2027</span><i></i><span>QRO</span></div>
+      <div class="scroll-hint" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ===== MENSAJE Y PADRES ===== -->
+  <section id="mensaje">
+    <svg class="sprig tl"><use href="#i-sprig"/></svg>
+    <svg class="sprig br"><use href="#i-sprig"/></svg>
+    <div class="wrap narrow">
+      <span class="kicker reveal">Con la bendición de Dios y de nuestros padres</span>
+      <p class="verse reveal d1">“El amor es paciente, es bondadoso… todo lo cree, todo lo espera, todo lo soporta.”</p>
+      <p class="verse-ref reveal d2">1 Corintios 13</p>
+      <svg class="orn reveal d2"><use href="#i-orn"/></svg>
+
+      <div class="parents">
+        <div class="reveal d1">
+          <h3>Padres de la novia</h3>
+          <p>Ricardo Montes Aguirre<br>Elena Duarte de Montes</p>
+        </div>
+        <div class="reveal d2">
+          <h3>Padres del novio</h3>
+          <p>Jorge Salazar Ibarra<br>Patricia Lozano Ríos <span class="rip">†</span></p>
+        </div>
+      </div>
+      <p class="lead reveal d3" style="margin-top:44px">Tenemos el honor de invitarte a celebrar con nosotros el día en que uniremos nuestras vidas.</p>
+    </div>
+  </section>
+
+  <!-- ===== CUENTA REGRESIVA ===== -->
+  <section class="dark">
+    <svg class="sprig tl"><use href="#i-sprig"/></svg>
+    <div class="wrap">
+      <span class="kicker reveal">Sábado 18 de septiembre de 2027</span>
+      <h2 class="title reveal d1">Falta <em>muy poco</em></h2>
+      <div class="countdown reveal d2" id="countdown">
+        <div class="unit"><b data-u="d">00</b><small>Días</small></div>
+        <div class="unit"><b data-u="h">00</b><small>Horas</small></div>
+        <div class="unit"><b data-u="m">00</b><small>Min</small></div>
+        <div class="unit"><b data-u="s">00</b><small>Seg</small></div>
+      </div>
+      <button class="btn ghost reveal d3" id="addCal" type="button"><svg><use href="#i-cal"/></svg> Agendar fecha</button>
+    </div>
+  </section>
+
+  <!-- ===== NUESTRA HISTORIA ===== -->
+  <section class="sand" id="historia">
+    <div class="wrap story">
+      <div class="arch-frame reveal">
+        <div class="arch"><img src="img/historia.jpg" alt="Valeria y Andrés besándose bajo el velo" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="intro-text">
+          <span class="kicker reveal">Nuestra historia</span>
+          <h2 class="title reveal d1">Así <em>empezó</em> todo</h2>
+          <p class="lead reveal d2">Un café derramado, una disculpa torpe y una conversación que no quiso terminar.</p>
+        </div>
+        <ul class="milestones">
+          <li class="reveal d1"><span class="yr">2019</span><h4>Nos conocimos</h4><p>En una cafetería del centro de Querétaro, un martes cualquiera.</p></li>
+          <li class="reveal d2"><span class="yr">2020</span><h4>Primera cita</h4><p>Tacos, lluvia y una caminata de tres horas por los arcos.</p></li>
+          <li class="reveal d3"><span class="yr">2026</span><h4>¡Dijo que sí!</h4><p>Frente al mar en Bacalar, con un anillo escondido en un libro.</p></li>
+          <li class="reveal d4"><span class="yr">2027</span><h4>Para siempre</h4><p>Y ahora queremos celebrarlo contigo.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CEREMONIA Y RECEPCIÓN ===== -->
+  <section class="dark" id="eventos">
+    <svg class="sprig br"><use href="#i-sprig"/></svg>
+    <div class="wrap">
+      <span class="kicker reveal">Dónde y cuándo</span>
+      <h2 class="title reveal d1">El gran <em>día</em></h2>
+      <div class="events">
+        <article class="event reveal d1">
+          <div class="event-img">
+            <img src="img/ceremonia.jpg" alt="Manos de los novios con anillos" loading="lazy">
+            <span class="ico"><svg><use href="#i-church"/></svg></span>
+          </div>
+          <div class="event-body">
+            <h3>Ceremonia religiosa</h3>
+            <p class="time">5:00 PM</p>
+            <p class="place">Capilla de San Miguel</p>
+            <p class="addr">Hacienda Los Olivos · Camino Real 120,<br>Querétaro, Qro.</p>
+            <a class="btn" data-map="Hacienda Los Olivos, Querétaro" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg> Cómo llegar</a>
+          </div>
+        </article>
+        <article class="event reveal d2">
+          <div class="event-img">
+            <img src="img/recepcion.jpg" alt="Mesas de banquete en el jardín al atardecer" loading="lazy">
+            <span class="ico"><svg><use href="#i-glass"/></svg></span>
+          </div>
+          <div class="event-body">
+            <h3>Recepción</h3>
+            <p class="time">7:00 PM</p>
+            <p class="place">Jardín Las Magnolias</p>
+            <p class="addr">Hacienda Los Olivos · Camino Real 120,<br>Querétaro, Qro.</p>
+            <a class="btn" data-map="Hacienda Los Olivos, Querétaro" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg> Cómo llegar</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ITINERARIO ===== -->
+  <section>
+    <svg class="sprig tl"><use href="#i-sprig"/></svg>
+    <div class="wrap">
+      <span class="kicker reveal">Itinerario</span>
+      <h2 class="title reveal d1">Programa del <em>día</em></h2>
+      <div class="timeline">
+        <div class="tl-item reveal"><div class="tl-time">5:00 PM</div><div class="tl-dot"><svg><use href="#i-church"/></svg></div><div class="tl-what">Ceremonia</div></div>
+        <div class="tl-item reveal"><div class="tl-time">6:00 PM</div><div class="tl-dot"><svg><use href="#i-camera"/></svg></div><div class="tl-what">Cóctel y fotos</div></div>
+        <div class="tl-item reveal"><div class="tl-time">7:00 PM</div><div class="tl-dot"><svg><use href="#i-rings"/></svg></div><div class="tl-what">Entrada de los novios</div></div>
+        <div class="tl-item reveal"><div class="tl-time">8:00 PM</div><div class="tl-dot"><svg><use href="#i-dinner"/></svg></div><div class="tl-what">Cena</div></div>
+        <div class="tl-item reveal"><div class="tl-time">9:30 PM</div><div class="tl-dot"><svg><use href="#i-music"/></svg></div><div class="tl-what">Primer baile y fiesta</div></div>
+        <div class="tl-item reveal"><div class="tl-time">2:00 AM</div><div class="tl-dot"><svg><use href="#i-moon"/></svg></div><div class="tl-what">Despedida</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BANNER ===== -->
+  <section class="banner" aria-label="Frase">
+    <img id="parallax" src="img/banner.jpg" alt="" loading="lazy">
+    <blockquote class="reveal">
+      <p class="script">Contigo, todos los días son mi lugar favorito</p>
+      <cite>Valeria &amp; Andrés</cite>
+    </blockquote>
+  </section>
+
+  <!-- ===== PADRINOS ===== -->
+  <section class="sand">
+    <div class="wrap">
+      <span class="kicker reveal">Nos acompañan</span>
+      <h2 class="title reveal d1">Nuestros <em>padrinos</em></h2>
+      <div class="sponsors">
+        <div class="sponsor reveal d1"><h4>Velación</h4><p>Héctor Navarro<br>&amp; Lucía Peña</p></div>
+        <div class="sponsor reveal d2"><h4>Anillos</h4><p>Martín Cabrera<br>&amp; Sofía Treviño</p></div>
+        <div class="sponsor reveal d3"><h4>Lazo</h4><p>Diego Herrera<br>&amp; Mariana Solís</p></div>
+        <div class="sponsor reveal d1"><h4>Arras</h4><p>Raúl Medina<br>&amp; Andrea Castillo</p></div>
+        <div class="sponsor reveal d2"><h4>Biblia y rosario</h4><p>Fernando Ortiz<br>&amp; Carmen Vega</p></div>
+        <div class="sponsor reveal d3"><h4>Ramo</h4><p>Ana Paula Rangel</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERÍA ===== -->
+  <section id="galeria">
+    <div class="wrap">
+      <span class="kicker reveal">Momentos</span>
+      <h2 class="title reveal d1">Nuestra <em>galería</em></h2>
+      <div class="gallery" id="gallery">
+        <button class="reveal" type="button"><img src="img/galeria-1.jpg" alt="Manos con anillos sobre el ramo" loading="lazy"></button>
+        <button class="reveal d1" type="button"><img src="img/galeria-2.jpg" alt="Los novios recostados sobre el velo entre hojas de otoño" loading="lazy"></button>
+        <button class="reveal d2" type="button"><img src="img/galeria-3.jpg" alt="Los novios caminando de la mano" loading="lazy"></button>
+        <button class="reveal" type="button"><img src="img/galeria-4.jpg" alt="Los novios frente a la Torre Eiffel" loading="lazy"></button>
+        <button class="reveal d1" type="button"><img src="img/galeria-5.jpg" alt="Manos con anillos sobre una canasta de flores" loading="lazy"></button>
+        <button class="reveal d2" type="button"><img src="img/galeria-6.jpg" alt="Los novios caminando por la playa al atardecer" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VESTIMENTA ===== -->
+  <section class="dark">
+    <svg class="sprig tl"><use href="#i-sprig"/></svg>
+    <div class="wrap">
+      <span class="kicker reveal">Código de vestimenta</span>
+      <h2 class="title reveal d1">Formal de <em>jardín</em></h2>
+      <div class="dress">
+        <div class="dress-card reveal d1"><svg><use href="#i-dress"/></svg><h3>Ellas</h3><p>Vestido largo o midi. Te sugerimos tacón ancho: ¡el jardín es de pasto!</p></div>
+        <div class="dress-card reveal d2"><svg><use href="#i-suit"/></svg><h3>Ellos</h3><p>Traje completo en tonos claros o neutros. Corbata opcional.</p></div>
+      </div>
+      <p class="lead reveal d2" style="margin-top:34px">Paleta sugerida</p>
+      <div class="swatches reveal d3" aria-label="Colores sugeridos: salvia, olivo, arena, terracota y champaña">
+        <span style="background:#9aa889" title="Salvia"></span>
+        <span style="background:#6d7a5a" title="Olivo"></span>
+        <span style="background:#e3d6bf" title="Arena"></span>
+        <span style="background:#b8735a" title="Terracota"></span>
+        <span style="background:#d8bf8f" title="Champaña"></span>
+      </div>
+      <p class="note reveal d3">El color <b>blanco</b> está reservado para la novia.</p>
+    </div>
+  </section>
+
+  <!-- ===== REGALOS Y HOSPEDAJE ===== -->
+  <section class="sand">
+    <div class="wrap">
+      <span class="kicker reveal">Mesa de regalos</span>
+      <h2 class="title reveal d1">Tu presencia es <em>nuestro regalo</em></h2>
+      <p class="lead reveal d2">Pero si deseas tener un detalle con nosotros, te dejamos estas opciones.</p>
+      <div class="cards">
+        <div class="card reveal d1">
+          <svg class="ic"><use href="#i-gift"/></svg>
+          <h3>Mesa de regalos</h3>
+          <p>Liverpool · Número de evento</p>
+          <div class="code" id="regalo">51234567</div>
+          <button class="btn ghost" type="button" data-copy="regalo">Copiar número</button>
+        </div>
+        <div class="card reveal d2">
+          <svg class="ic"><use href="#i-envelope"/></svg>
+          <h3>Lluvia de sobres</h3>
+          <p>Habrá un buzón en la recepción. También puedes transferir:</p>
+          <div class="code" id="clabe">0000 0000 0000 0000 00</div>
+          <button class="btn ghost" type="button" data-copy="clabe">Copiar CLABE</button>
+        </div>
+        <div class="card reveal d3">
+          <svg class="ic"><use href="#i-bed"/></svg>
+          <h3>Hospedaje</h3>
+          <p>Hotel Casa Arcos · tarifa preferencial con el código</p>
+          <div class="code" id="hotel">BODAVYA27</div>
+          <button class="btn ghost" type="button" data-copy="hotel">Copiar código</button>
+        </div>
+      </div>
+      <p class="adults reveal d2"><svg><use href="#i-noKids"/></svg> Amamos a sus peques, pero este será un evento solo para adultos.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONFIRMACIÓN ===== -->
+  <section id="confirmar">
+    <svg class="sprig tl"><use href="#i-sprig"/></svg>
+    <svg class="sprig br"><use href="#i-sprig"/></svg>
+    <div class="wrap">
+      <span class="kicker reveal">R.S.V.P.</span>
+      <h2 class="title reveal d1">¿Nos <em>acompañas</em>?</h2>
+
+      <div class="pass reveal d2">
+        <small>Hemos reservado para</small>
+        <div class="guest" id="guestName">Familia Invitada</div>
+        <div class="seats"><b id="guestSeats">2</b><span id="guestSeatsLbl">Lugares</span></div>
+      </div>
+
+      <div class="rsvp reveal d3" id="rsvpBox">
+        <form id="rsvp" novalidate>
+          <h3>Confirma tu asistencia</h3>
+          <p class="deadline">Antes del <b>15 de agosto de 2027</b></p>
+          <div class="seg" role="radiogroup" aria-label="Asistencia">
+            <input type="radio" name="att" id="att-yes" value="si" checked>
+            <label for="att-yes">Sí, asistiré</label>
+            <input type="radio" name="att" id="att-no" value="no">
+            <label for="att-no">No podré ir</label>
+          </div>
+          <div class="field">
+            <label for="f-name">Nombre</label>
+            <input type="text" id="f-name" maxlength="60" autocomplete="name" placeholder="Tu nombre o familia">
+          </div>
+          <div class="field" id="seatsField">
+            <label for="f-seats">¿Cuántos asistirán?</label>
+            <select id="f-seats"></select>
+          </div>
+          <div class="field" id="dietField">
+            <label for="f-diet">Restricción alimentaria</label>
+            <select id="f-diet">
+              <option value="">Ninguna</option>
+              <option>Vegetariano</option>
+              <option>Vegano</option>
+              <option>Sin gluten</option>
+              <option>Alergia (especificar en mensaje)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">Mensaje para los novios (opcional)</label>
+            <textarea id="f-msg" maxlength="300" placeholder="¡Muchas felicidades!"></textarea>
+          </div>
+          <button class="btn big gold" type="submit"><svg><use href="#i-wa"/></svg> Confirmar asistencia</button>
+        </form>
+        <div class="thanks" id="thanks" role="status">
+          <svg><use href="#i-heart"/></svg>
+          <h3 id="thanksTitle">¡Gracias!</h3>
+          <p id="thanksText">Tu confirmación se abrió en WhatsApp. Solo presiona “enviar”.</p>
+          <button class="btn ghost" type="button" id="editRsvp">Modificar respuesta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HASHTAG ===== -->
+  <section class="sand">
+    <div class="wrap narrow">
+      <svg class="reveal" style="width:46px;height:46px;margin:0 auto;color:var(--oro)"><use href="#i-camera"/></svg>
+      <span class="kicker reveal d1" style="margin-top:14px">Comparte tus fotos</span>
+      <p class="hashtag reveal d2" id="hashtag">#ValeYAndres2027</p>
+      <p class="lead reveal d3">Usa nuestro hashtag en tus publicaciones para que podamos revivir la noche a través de tus ojos.</p>
+      <button class="btn ghost reveal d4" style="margin-top:24px" type="button" data-copy="hashtag">Copiar hashtag</button>
+    </div>
+  </section>
+
+  <footer class="dark footer" style="text-align:center;position:relative;overflow:hidden">
+    <div class="wrap narrow">
+      <p class="lead reveal">Gracias por ser parte de nuestra historia</p>
+      <p class="script reveal d1">Valeria &amp; Andrés</p>
+      <svg class="orn reveal d2"><use href="#i-orn"/></svg>
+      <p class="credit">Invitación digital · Demo</p>
+    </div>
+  </footer>
+</main>
+
+<!-- ===== Lightbox ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="lb-btn lb-next" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<button class="music" id="music" type="button" aria-label="Pausar o reanudar música">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — edita estos datos para cada cliente
+   ========================================================= */
+const CONFIG = {
+  novios: 'Valeria & Andrés',
+  fechaEvento: '2027-09-18T17:00:00-06:00',   // inicio (hora local con zona horaria)
+  fechaFin:    '2027-09-19T02:00:00-06:00',
+  lugarCalendario: 'Hacienda Los Olivos, Querétaro, Qro.',
+  whatsapp: '524420000000',                   // número para confirmar (lada país + número, sin +)
+  invitadoPorDefecto: 'Familia Rangel Ortega',
+  pasesPorDefecto: 2,
+  musica: true
+};
+
+/* Personaliza el pase desde el enlace:
+   index.html?invitado=Familia%20Pérez&pases=3 */
+const params = new URLSearchParams(location.search);
+const guest = (params.get('invitado') || CONFIG.invitadoPorDefecto).slice(0, 60);
+const seats = Math.max(1, Math.min(20, parseInt(params.get('pases'), 10) || CONFIG.pasesPorDefecto));
+
+document.getElementById('guestName').textContent = guest;
+document.getElementById('guestSeats').textContent = seats;
+document.getElementById('guestSeatsLbl').textContent = seats === 1 ? 'Lugar' : 'Lugares';
+const seatSel = document.getElementById('f-seats');
+for (let i = seats; i >= 1; i--) {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = i + (i === 1 ? ' persona' : ' personas');
+  seatSel.appendChild(o);
+}
+if (params.get('invitado')) document.getElementById('f-name').value = guest;
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== Mapas ===== */
+document.querySelectorAll('[data-map]').forEach(a => {
+  a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a.dataset.map);
+});
+
+/* ===== Toast ===== */
+const toastEl = document.getElementById('toast');
+let toastT;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+/* ===== Copiar ===== */
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = document.getElementById(btn.dataset.copy).textContent.trim();
+    try { await navigator.clipboard.writeText(text.replace(/\s(?=\d)/g, '')); toast('Copiado: ' + text); }
+    catch (e) { toast(text); }
+  });
+});
+
+/* =========================================================
+   PÉTALOS que caen
+   ========================================================= */
+const Petals = (() => {
+  const cv = document.getElementById('petals');
+  const ctx = cv.getContext('2d');
+  const colors = ['#f6e7df', '#efd3c6', '#e9c3b1', '#ffffff', '#dfe5d4', '#d8bf8f'];
+  let parts = [], raf = null, dpr = 1;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  }
+  size(); addEventListener('resize', size);
+  function shower(n = 70, fromY = -30) {
+    if (reduceMotion) return;
+    for (let i = 0; i < n; i++) {
+      parts.push({
+        x: Math.random() * innerWidth, y: fromY - Math.random() * innerHeight * .6,
+        vx: (Math.random() - .5) * .8, vy: 1 + Math.random() * 1.6,
+        s: 7 + Math.random() * 8, r: Math.random() * Math.PI * 2, vr: (Math.random() - .5) * .05,
+        sway: Math.random() * Math.PI * 2, c: colors[(Math.random() * colors.length) | 0], life: 0
+      });
+    }
+    if (!raf) loop();
+  }
+  function petal(p) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.scale(1, .55 + .45 * Math.abs(Math.sin(p.life / 20)));
+    ctx.fillStyle = p.c; ctx.globalAlpha = .92;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.s);
+    ctx.bezierCurveTo(p.s * .9, -p.s * .5, p.s * .6, p.s * .7, 0, p.s);
+    ctx.bezierCurveTo(-p.s * .6, p.s * .7, -p.s * .9, -p.s * .5, 0, -p.s);
+    ctx.fill(); ctx.restore();
+  }
+  function loop() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.y < innerHeight + 30 && p.life < 1400);
+    for (const p of parts) {
+      p.life++; p.sway += .03;
+      p.x += p.vx + Math.sin(p.sway) * .9; p.y += p.vy; p.r += p.vr;
+      petal(p);
+    }
+    if (parts.length) raf = requestAnimationFrame(loop);
+    else { raf = null; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  return { shower };
+})();
+
+/* =========================================================
+   MÚSICA — pieza romántica tipo caja musical generada
+   en el navegador (para usar una canción real, ver README)
+   ========================================================= */
+const Music = (() => {
+  let ac, master, wet, timer, step = 0, nextTime = 0, playing = false;
+  const BPM = 72, S8 = 60 / BPM / 2;
+  // Progresión I–V–vi–iii–IV–I–IV–V en Re mayor
+  const N = { D3: 146.83, A2: 110, B2: 123.47, Fs2: 92.5, G2: 98, D4: 293.66, Fs4: 369.99, A4: 440, E4: 329.63, Cs4: 277.18, B3: 246.94, G4: 392, Fs3: 185, G3: 196, A3: 220, D5: 587.33, Cs5: 554.37, B4: 493.88, E5: 659.25, Fs5: 739.99 };
+  const prog = [
+    { b: N.D3, arp: [N.D4, N.Fs4, N.A4, N.Fs4] },
+    { b: N.A2, arp: [N.Cs4, N.E4, N.A4, N.E4] },
+    { b: N.B2, arp: [N.B3, N.D4, N.Fs4, N.D4] },
+    { b: N.Fs2, arp: [N.Cs4, N.Fs4, N.A4, N.Fs4] },
+    { b: N.G2, arp: [N.B3, N.D4, N.G4, N.D4] },
+    { b: N.D3, arp: [N.A3, N.D4, N.Fs4, N.D4] },
+    { b: N.G2, arp: [N.B3, N.D4, N.G4, N.D4] },
+    { b: N.A2, arp: [N.Cs4, N.E4, N.A4, N.E4] }
+  ];
+  const melody = [N.Fs5, N.E5, N.D5, N.Cs5, N.B4, N.A4, N.B4, N.Cs5];
+
+  function init() {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = 0;
+    // Eco suave para dar ambiente
+    const delay = ac.createDelay(); delay.delayTime.value = S8 * 3;
+    const fb = ac.createGain(); fb.gain.value = .32;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+    wet = ac.createGain(); wet.gain.value = .35;
+    wet.connect(delay); delay.connect(lp).connect(fb).connect(delay); lp.connect(master);
+    master.connect(ac.destination);
+  }
+  function bell(freq, t, dur, vol) {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    o2.type = 'sine'; o2.frequency.value = freq * 2.01;
+    const g2 = ac.createGain(); g2.gain.value = .18;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008);
+    g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+    o.connect(g); o2.connect(g2).connect(g);
+    g.connect(master); g.connect(wet);
+    o.start(t); o2.start(t); o.stop(t + dur + .05); o2.stop(t + dur + .05);
+  }
+  function pad(freq, t, dur, vol) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .4);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(g).connect(master); o.start(t); o.stop(t + dur + .05);
+  }
+  function schedule() {
+    while (nextTime < ac.currentTime + .2) {
+      const t = nextTime, bar = Math.floor(step / 8) % 8, s = step % 8, ch = prog[bar];
+      if (s === 0) pad(ch.b, t, S8 * 8, .16);
+      bell(ch.arp[s % 4] * (s >= 4 ? 2 : 1), t, 1.6, .07);
+      if (step % 128 >= 64 && s === 0) bell(melody[bar], t, 2.6, .09);
+      if (step % 128 >= 64 && s === 4) bell(melody[bar] * .89, t, 2, .05);
+      nextTime += S8; step++;
+    }
+  }
+  return {
+    get playing() { return playing; },
+    start() {
+      if (!CONFIG.musica) return false;
+      try {
+        if (!ac) init();
+        if (ac.state === 'suspended') ac.resume();
+        master.gain.cancelScheduledValues(ac.currentTime);
+        master.gain.setValueAtTime(0, ac.currentTime);
+        master.gain.linearRampToValueAtTime(.7, ac.currentTime + 2.5);
+        nextTime = ac.currentTime + .05;
+        clearInterval(timer); timer = setInterval(schedule, 40);
+        playing = true; return true;
+      } catch (e) { return false; }
+    },
+    stop() {
+      if (!ac) return;
+      master.gain.setTargetAtTime(0, ac.currentTime, .25);
+      setTimeout(() => clearInterval(timer), 700);
+      playing = false;
+    }
+  };
+})();
+
+const musicBtn = document.getElementById('music');
+musicBtn.addEventListener('click', () => {
+  if (Music.playing) { Music.stop(); musicBtn.classList.remove('playing'); }
+  else if (Music.start()) musicBtn.classList.add('playing');
+});
+
+/* ===== Abrir el sobre ===== */
+const intro = document.getElementById('intro');
+const envelope = document.getElementById('envelope');
+let opened = false;
+envelope.addEventListener('click', () => {
+  if (opened) return;
+  opened = true;
+  envelope.classList.add('open');
+  if (Music.start()) musicBtn.classList.add('playing');
+  setTimeout(() => {
+    intro.classList.add('gone');
+    document.body.classList.remove('locked');
+    document.body.classList.add('opened');
+    Petals.shower(90);
+  }, reduceMotion ? 0 : 1700);
+  setTimeout(() => { if (CONFIG.musica) musicBtn.classList.add('show'); }, 2400);
+});
+
+/* ===== Revelado al hacer scroll ===== */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===== Parallax del banner ===== */
+const px = document.getElementById('parallax');
+if (!reduceMotion) {
+  addEventListener('scroll', () => {
+    const r = px.parentElement.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      px.style.transform = `translateY(${p * -60}px)`;
+    }
+  }, { passive: true });
+}
+
+/* ===== Cuenta regresiva ===== */
+const target = new Date(CONFIG.fechaEvento).getTime();
+const cdEls = {};
+document.querySelectorAll('#countdown [data-u]').forEach(b => cdEls[b.dataset.u] = b);
+function tickCD() {
+  let diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+  const h = Math.floor(diff / 36e5); diff -= h * 36e5;
+  const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+  const s = Math.floor(diff / 1e3);
+  cdEls.d.textContent = String(d).padStart(2, '0');
+  cdEls.h.textContent = String(h).padStart(2, '0');
+  cdEls.m.textContent = String(m).padStart(2, '0');
+  cdEls.s.textContent = String(s).padStart(2, '0');
+}
+tickCD(); setInterval(tickCD, 1000);
+
+/* ===== Agregar al calendario (.ics) ===== */
+document.getElementById('addCal').addEventListener('click', () => {
+  const fmt = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Boda//Invitacion//ES', 'BEGIN:VEVENT',
+    'UID:' + Date.now() + '@boda-invitacion',
+    'DTSTAMP:' + fmt(Date.now()),
+    'DTSTART:' + fmt(CONFIG.fechaEvento),
+    'DTEND:' + fmt(CONFIG.fechaFin),
+    'SUMMARY:Boda de ' + CONFIG.novios,
+    'LOCATION:' + CONFIG.lugarCalendario,
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'Boda-' + CONFIG.novios.replace(/\s*&\s*/, '-y-').replace(/\s+/g, '') + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('📅 ¡Fecha guardada!');
+});
+
+/* ===== Galería + lightbox ===== */
+const gal = [...document.querySelectorAll('#gallery button')];
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+let idx = 0;
+function showLB(i) {
+  idx = (i + gal.length) % gal.length;
+  const img = gal[idx].querySelector('img');
+  lbImg.src = img.src; lbImg.alt = img.alt;
+  lbCount.textContent = (idx + 1) + ' / ' + gal.length;
+}
+gal.forEach((b, i) => b.addEventListener('click', () => { showLB(i); lb.classList.add('show'); document.body.classList.add('locked'); }));
+function closeLB() { lb.classList.remove('show'); document.body.classList.remove('locked'); }
+lb.querySelector('.lb-close').addEventListener('click', closeLB);
+lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); showLB(idx - 1); });
+lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); showLB(idx + 1); });
+lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('show')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowLeft') showLB(idx - 1);
+  if (e.key === 'ArrowRight') showLB(idx + 1);
+});
+let tx = null;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) showLB(idx + (dx < 0 ? 1 : -1));
+  tx = null;
+});
+
+/* ===== WhatsApp ===== */
+function openWA(text) {
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+}
+
+/* ===== Confirmación de asistencia ===== */
+const seatsField = document.getElementById('seatsField');
+const dietField = document.getElementById('dietField');
+const rsvpBox = document.getElementById('rsvpBox');
+document.querySelectorAll('input[name=att]').forEach(r => r.addEventListener('change', () => {
+  const no = document.getElementById('att-no').checked;
+  seatsField.classList.toggle('hidden', no);
+  dietField.classList.toggle('hidden', no);
+}));
+document.getElementById('rsvp').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { toast('Escribe tu nombre, por favor ✍️'); document.getElementById('f-name').focus(); return; }
+  const yes = document.getElementById('att-yes').checked;
+  const msg = document.getElementById('f-msg').value.trim();
+  const diet = document.getElementById('f-diet').value;
+  let text = yes
+    ? `💍 ¡Hola! Confirmo mi asistencia a la boda de ${CONFIG.novios}.\n👤 ${name}\n🎟️ ${seatSel.value} ${seatSel.value === '1' ? 'persona' : 'personas'}`
+    : `Hola, lamentablemente no podré asistir a la boda de ${CONFIG.novios}.\n👤 ${name}`;
+  if (yes && diet) text += `\n🍽️ ${diet}`;
+  if (msg) text += `\n💌 ${msg}`;
+
+  document.getElementById('thanksTitle').textContent = yes ? '¡Nos vemos en la boda!' : 'Te vamos a extrañar';
+  document.getElementById('thanksText').textContent = yes
+    ? 'Tu confirmación se abrió en WhatsApp. Solo presiona “enviar” para completarla.'
+    : 'Gracias por avisarnos. Tu mensaje se abrió en WhatsApp, solo presiona “enviar”.';
+  rsvpBox.classList.add('done');
+  if (yes) Petals.shower(60);
+  setTimeout(() => openWA(text), yes ? 400 : 0);
+});
+document.getElementById('editRsvp').addEventListener('click', () => rsvpBox.classList.remove('done'));
+</script>
+</body>
+</html>
